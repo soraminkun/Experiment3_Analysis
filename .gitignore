@@ -1,0 +1,15 @@
+*.mp3
+
+/data
+/data_ex2
+
+/processedData
+/processedData_ex2
+
+/graphs
+/__pycache__
+
+.DS_Store
+
+*.pyc
+.Rproj.user
