@@ -176,5 +176,30 @@ classdef RT
             disp("---------------------");
         end
 
+        % 別のRTオブジェクト（他セッション）と条件ごとに比較検定
+        function p_values = compareWith(obj, other)
+            disp(['セッション間比較検定 (Wilcoxon rank sum): ', obj.name, ' vs ', other.name]);
+            
+            p_values = struct();
+            
+            % 対照条件
+            [p_values.control, ~, stats_c] = ranksum(obj.control, other.control);
+            fprintf('  Control: p = %.5e, Z = %.4f\n', p_values.control, stats_c.zval);
+            
+            % 近接条件
+            [p_values.near, ~, stats_n] = ranksum(obj.near, other.near);
+            fprintf('  Near:    p = %.5e, Z = %.4f\n', p_values.near, stats_n.zval);
+            
+            % 前-遠方条件
+            [p_values.frontFar, ~, stats_ff] = ranksum(obj.frontFar, other.frontFar);
+            fprintf('  FrontFar:p = %.5e, Z = %.4f\n', p_values.frontFar, stats_ff.zval);
+            
+            % 後-遠方条件
+            [p_values.rearFar, ~, stats_rf] = ranksum(obj.rearFar, other.rearFar);
+            fprintf('  RearFar: p = %.5e, Z = %.4f\n', p_values.rearFar, stats_rf.zval);
+            
+            disp('------------------------------------------');
+        end
+
     end
 end
